@@ -1,13 +1,37 @@
+/* src/index.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  @apply bg-black text-white font-sans;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+.btn {
+  @apply px-6 py-3 rounded-xl font-bold transition-all duration-300 relative overflow-hidden;
+}
+
+.btn::before {
+  content: '';
+  @apply absolute inset-0 bg-gradient-to-r from-red-600 to-red-800 opacity-0 transition-opacity;
+}
+
+.btn:hover::before {
+  @apply opacity-100;
+}
+
+.btn-primary {
+  @apply bg-red-600 text-white shadow-lg;
+}
+
+.btn-primary:hover {
+  @apply transform -translate-y-1 shadow-2xl;
+}
+
+.btn-outline {
+  @apply border-2 border-red-600 text-white;
+}
+
+.btn-outline:hover {
+  @apply bg-red-600 text-white;
 }
